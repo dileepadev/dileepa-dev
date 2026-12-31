@@ -35,7 +35,7 @@ interface Params {
  * A slug that was not built still resolves.
  *
  * This route was closed (`dynamicParams = false`) for as long as post bodies
- * could only come from the pinned ref: a slug missing at build time had no
+ * could only come from the build's commit: a slug missing at build time had no
  * body to fetch at runtime either, so rejecting it at the router was both
  * honest and better-rendered - an on-demand `notFound()` is served as a
  * client-rendered shell, correct status and empty `<body>`, while a slug the
