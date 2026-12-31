@@ -11,7 +11,7 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
-Unreleased changes go here.
+- Changes for the next release are available in development branches.
 
 ## [v2.1.1] - 2026-12-31
 
@@ -26,6 +26,8 @@ Unreleased changes go here.
 - **`BLOG_CONTENT_REF` names a branch.** Each build resolves it to one commit (`lib/content-ref.ts`),
   reads every post from that commit and names it in the build log. A full SHA still works, and holds
   the site at that commit.
+- Next.js 16.3.2 → 16.5.3, with the affected transitive packages. `npm audit` reports no known
+  vulnerabilities.
 
 ### Fixed - v2.1.1
 
@@ -34,11 +36,6 @@ Unreleased changes go here.
 - **A rebuild always reads the current post list.** Next's fetch cache outlives a deployment, so a
   new post could stay off `/blog`, the feed and the sitemap for up to a day. The blog reads are now
   cached per content commit.
-
-### Security - v2.1.1
-
-- Next.js 16.3.2 → 16.5.3, with the affected transitive packages. `npm audit` reports no known
-  vulnerabilities.
 
 ## [v2.1.0] - 2026-11-01
 
@@ -204,6 +201,24 @@ Unreleased changes go here.
   talks, and an Optional section. The new `llms-full.txt` (about 27KB) carries every post, event,
   project, video and community, plus the work history. Both degrade to valid files when the API
   is down. The homepage description and the `/work` and `/education` links are current.
+- `README.md` describes the site as it is now: the design system and where it lives, the pages,
+  on-demand revalidation, the terminal portrait and neofetch panel, the flags on `/`, and the two
+  optional server-only variables (`YOUTUBE_API_KEY`, `REVALIDATE_SECRET`).
+- `DESIGN.md` is the v2.1.0 synthesis copied from `dileepadev`; it was still the v2.0 emerald
+  contract. `AGENTS.md` carries the v2.1.0 brand rules, the current release, day-long cache windows
+  and the three-place photography budget, and stops pointing at the removed asset copies.
+- `/brand` matches the site: the photography budget names three places, the icon catalog lists
+  the icons the site draws (UserRound and MessagesSquare as the only section marks, Play for the
+  video cue), the pillar marks are labelled as assets the site does not use, and light-theme muted
+  text reads 5.0:1 like the token sheet.
+- Comments describing the v2.0 layout - a 1020px measure, a single accent colour, photographs in
+  two places, a design reference file that never existed - now state what the code does. The env
+  templates and the commit prompt drop their v2.0.0 and v1.3.0 references.
+- `app/brand-tokens.css` and the `docs/` copies are re-vendored from `dileepadev` brand tokens
+  v2.1.0, which were written from this site's shipped CSS. They hold current values only; the
+  unused `--radius` / `--radius-xl` are gone.
+- `github-slugger` and `@mdx-js/mdx` are direct dependencies; both were already installed
+  transitively. `next-mdx-remote` is removed.
 
 ### Fixed - v2.1.0
 
@@ -245,33 +260,6 @@ Unreleased changes go here.
   rail layout, with its markup and the `label` and `meta` props that fed it.
 - Code nothing used: twenty v1 types in `lib/types.ts`, six subsection copy entries from the old
   Community section, and an unused curl command constant.
-
-### Documentation - v2.1.0
-
-- `README.md` describes the site as it is now: the design system and where it lives, the pages,
-  on-demand revalidation, the terminal portrait and neofetch panel, the flags on `/`, and the two
-  optional server-only variables (`YOUTUBE_API_KEY`, `REVALIDATE_SECRET`).
-- `DESIGN.md` is the v2.1.0 synthesis copied from `dileepadev`; it was still the v2.0 emerald
-  contract. `AGENTS.md` carries the v2.1.0 brand rules, the current release, day-long cache windows
-  and the three-place photography budget, and stops pointing at the removed asset copies.
-- `/brand` matches the site: the photography budget names three places, the icon catalog lists
-  the icons the site draws (UserRound and MessagesSquare as the only section marks, Play for the
-  video cue), the pillar marks are labelled as assets the site does not use, and light-theme muted
-  text reads 5.0:1 like the token sheet.
-- Comments describing the v2.0 layout - a 1020px measure, a single accent colour, photographs in
-  two places, a design reference file that never existed - now state what the code does. The env
-  templates and the commit prompt drop their v2.0.0 and v1.3.0 references.
-
-### Brand tokens - v2.1.0
-
-- `app/brand-tokens.css` and the `docs/` copies are re-vendored from `dileepadev` brand tokens
-  v2.1.0, which were written from this site's shipped CSS. They hold current values only; the
-  unused `--radius` / `--radius-xl` are gone.
-
-### Dependencies - v2.1.0
-
-- `github-slugger` and `@mdx-js/mdx` are direct dependencies; both were already installed
-  transitively. `next-mdx-remote` is removed.
 
 ## [v2.0.2] - 2026-09-14
 
@@ -904,17 +892,23 @@ Unreleased changes go here.
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v2.1.1 -->
+<!-- v2.1.0 -->
+<!-- v2.0.2 -->
+<!-- v2.0.1 -->
+<!-- v1.3.0 -->
+<!-- v1.2.0 -->
 <!-- v1.1.0 -->
 <!-- v1.0.0 -->
 <!-- v0.0.1 -->
 
 [Unreleased]: https://github.com/dileepadev/dileepa-dev/branches
-[v2.1.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.1
-[v2.1.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.0
-[v2.0.2]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.2
-[v2.0.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.1
-[v2.0.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.0
-[v1.3.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.3.0
-[v1.2.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.2.0
-[v1.1.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.1.0
 [v1.0.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.0.0
+[v1.1.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.1.0
+[v1.2.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.2.0
+[v1.3.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v1.3.0
+[v2.0.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.0
+[v2.0.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.1
+[v2.0.2]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.2
+[v2.1.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.0
+[v2.1.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.1
