@@ -13,6 +13,33 @@ Changes are organized into the following categories:
 
 Unreleased changes go here.
 
+## [v2.1.1] - 2026-12-31
+
+> [!NOTE]
+> A new blog post now goes live without a manual step, and Next.js moves to 16.5.3 for its security
+> fixes. Nothing changes in the design, the routes or the API. See
+> [issue #36](https://github.com/dileepadev/dileepa-dev/issues/36) and
+> [issue #37](https://github.com/dileepadev/dileepa-dev/issues/37).
+
+### Changed - v2.1.1
+
+- **`BLOG_CONTENT_REF` names a branch.** Each build resolves it to one commit (`lib/content-ref.ts`),
+  reads every post from that commit and names it in the build log. A full SHA still works, and holds
+  the site at that commit.
+
+### Fixed - v2.1.1
+
+- **A new post no longer returns 404 while `/blog` lists it.** The list came from the API and the
+  body from a commit set by hand in Vercel, so a rebuild on its own fetched the old content again.
+- **A rebuild always reads the current post list.** Next's fetch cache outlives a deployment, so a
+  new post could stay off `/blog`, the feed and the sitemap for up to a day. The blog reads are now
+  cached per content commit.
+
+### Security - v2.1.1
+
+- Next.js 16.3.2 → 16.5.3, with the affected transitive packages. `npm audit` reports no known
+  vulnerabilities.
+
 ## [v2.1.0] - 2026-11-01
 
 > [!NOTE]
@@ -882,6 +909,7 @@ Unreleased changes go here.
 <!-- v0.0.1 -->
 
 [Unreleased]: https://github.com/dileepadev/dileepa-dev/branches
+[v2.1.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.1
 [v2.1.0]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.1.0
 [v2.0.2]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.2
 [v2.0.1]: https://github.com/dileepadev/dileepa-dev/releases/tag/v2.0.1

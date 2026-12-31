@@ -17,7 +17,7 @@ it is the design reference for the whole platform. **Design system v2.1.0 was de
 first** and then written down in `dileepadev`; `admin-dileepa-dev`, `links-dileepa-dev` and
 `dileepadev.github.io` adopt it from there. A shortcut taken here propagates to every app.
 
-v2.1.0 is the current release (issue **#27**). `package.json` is at `2.1.0`. Release checklists
+v2.1.1 is the current release (issues **#36** and **#37**). `package.json` is at `2.1.1`. Release checklists
 live in the release's GitHub issue, not in a file.
 
 [TODO.md](TODO.md) holds this repo's current slice. The cross-repository roadmap lives in
@@ -47,7 +47,7 @@ Every row below is built. The table is a map of where things live, not a plan.
 | `lib/api.ts` | **Built.** The FastAPI client, plus `getHomepageData()` and `getGallery()` |
 | `lib/api-schema.ts` | **Generated** from `openapi.json` by `npm run api:types`. Never edited by hand |
 | `lib/api-types.ts` | **Built.** Names the generated shapes; the only file that reaches into `api-schema.ts` |
-| `lib/content.ts` | **Built.** Post bodies, read from Git at build time against a pinned ref, with a direct per-slug read at runtime for anything published since. Fails the build on an empty post set |
+| `lib/content.ts` | **Built.** Post bodies, read from Git at build time from one commit (`lib/content-ref.ts` resolves the branch), with a direct per-slug read at runtime for anything published since. Fails the build on an empty post set |
 
 ## Toolchain
 
@@ -64,7 +64,7 @@ Every row below is built. The table is a map of where things live, not a plan.
   it would override both and reintroduce the "which file won?" question the split exists to
   answer. `NEXT_PUBLIC_API_URL` is the API base.
 
-Target versions for v2.0.0: Next.js **16.3.x**, React **19.2.x**, Tailwind **4.3.x**,
+Target versions: Next.js **16.5.x**, React **19.2.x**, Tailwind **4.3.x**,
 `@types/node` **^22**. `admin-dileepa-dev` must land on exactly the same Next and React
 versions - version drift between the two apps is the thing v2.0.0 exists to end.
 
@@ -208,7 +208,7 @@ There is no test suite. Before calling a change done:
   pre-v2.0.0 blog tree did. `assertNotEmpty` turns it into a failure that names the ref and the
   directory. **Do not soften it into a warning.**
 - **Every dynamic route resolves an unbuilt slug, and that is recent.** `/blog/[slug]` was closed
-  (`dynamicParams = false`) while post bodies could only come from the pinned ref: a slug missing
+  (`dynamicParams = false`) while post bodies could only come from the commit the build read: a slug missing
   at build time had no body to fetch at runtime either. `getPostContent` now falls back to reading
   the file directly from the content repo, so the route is open and a post published after the
   last build resolves without a redeploy. `/projects/[slug]` and `/events/[slug]` were never
