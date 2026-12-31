@@ -16,8 +16,8 @@ function escapeXml(value: string): string {
  * A day, matching `REVALIDATE` in `lib/api.ts`.
  *
  * A feed reader polling hourly was the argument for an hour, and it is a weak
- * one here: a post cannot ship without a deploy (`BLOG_CONTENT_REF` is a pinned
- * SHA), and a deploy rebuilds this feed. The window therefore never decides
+ * one here: a post cannot ship without a deploy (a build reads one commit of
+ * the blog repository), and a deploy rebuilds this feed. The window therefore never decides
  * when a new post appears - it only decides how often a *crawler* can make the
  * feed regenerate for nothing, and feed URLs are walked as hard as pages are.
  */

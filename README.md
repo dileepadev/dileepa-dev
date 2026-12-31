@@ -81,8 +81,10 @@ from the source rather than editing it here. The live reference is [`/brand`](ht
 
 Post pages are static - built from the API's metadata index and the Markdown in
 [`blog-dileepa-dev`](https://github.com/dileepadev/blog-dileepa-dev), read from Git at build time
-against a **pinned commit SHA** (`BLOG_CONTENT_REF`). Publishing therefore takes two steps: merge
-the post in the blog repo, then bump that ref here and rebuild.
+from **one commit**. `BLOG_CONTENT_REF` names a branch, `main` by default, and each build resolves
+it to the latest commit and names that commit in its log. Publishing is a merge in the blog repo:
+its workflow syncs the metadata, then starts a build here through a Vercel deploy hook. Set
+`BLOG_CONTENT_REF` to a full SHA to hold the site at an older commit.
 
 Three things on a post are not static, and are fetched in the browser instead:
 

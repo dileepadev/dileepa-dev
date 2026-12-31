@@ -17,6 +17,6 @@ Not tasks, and not to be "cleaned up" later.
 
 - **Keep the two same-site slug redirects indefinitely.** A redirect rule costs nothing to keep;
   removing one costs a live link.
-- **Keep the pinned content ref pinned.** `BLOG_CONTENT_REF` is a commit SHA on the blog repo's
-  `main`, bumped deliberately when publishing. An unpinned ref makes a build's output depend on
-  when it ran.
+- **Keep a build on one content commit.** `BLOG_CONTENT_REF` names a branch, and `next.config.ts`
+  resolves it to a SHA before anything renders. Reading the branch directly could mix two commits
+  in one build.

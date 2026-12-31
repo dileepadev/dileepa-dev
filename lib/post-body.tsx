@@ -10,7 +10,7 @@ import { markdownPlugins } from "./mdx";
  *
  * Compiling is the expensive half of a post page: remark, rehype, the image
  * size lookups and, above all, Shiki highlighting every fence. The post body
- * comes from the pinned content ref, so between deploys it does not change -
+ * comes from the commit the build read, so between deploys it does not change -
  * yet the page regenerates on its daily window and `MDXRemote` compiled it
  * from scratch each time. The compiled function body is cached in Next's data
  * cache, keyed by a hash of the source, so a regeneration only evaluates it.

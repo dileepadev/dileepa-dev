@@ -5,13 +5,13 @@
  * Cloudinary holds the images, MongoDB holds the index. This module is the Git
  * half - see `content-pipeline.md`.
  *
- * **The ref is pinned.** Fetching `main` would make a build's output depend on
- * when it ran, so an in-progress edit could ship by accident and a rebuild
- * would not reproduce. `BLOG_CONTENT_REF` is a tag or a SHA, bumped
- * deliberately when publishing.
+ * **A build reads one commit.** `next.config.ts` resolves `BLOG_CONTENT_REF` to
+ * a SHA before anything renders and compiles it in, so `REF` below is a SHA in
+ * every build and `[content]` in the build log names it. Under `next dev` it is
+ * whatever the environment says.
  *
  * **Reads are cached for the process.** A build pulling 18 files over the
- * network on every hot reload is unusable locally, and a pinned ref's content
+ * network on every hot reload is unusable locally, and a commit's content
  * cannot change, so caching by ref is safe.
  */
 
@@ -131,10 +131,10 @@ const FETCH_BACKOFF_MS = 400;
  * you read the revalidate column.
  *
  * A day, matching `REVALIDATE` in `lib/api.ts`. Safe on its own terms, and
- * more so than the API windows: the ref is meant to be pinned (see the
- * standing rule in `TODO.md`), and content at a pinned ref cannot change at
+ * more so than the API windows: a build's ref is a SHA (see
+ * `lib/content-ref.ts`), and content at a SHA cannot change at
  * all - so this window only ever governs how long a *stale ref* would linger,
- * and bumping the ref is a deploy, which rebuilds everything anyway.
+ * and a new ref only comes from a deploy, which rebuilds everything anyway.
  */
 const CONTENT_REVALIDATE = 86400;
 

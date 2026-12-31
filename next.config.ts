@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import { resolveContentRef } from "./lib/content-ref";
 import { version } from "./package.json";
 
 /**
@@ -228,4 +230,25 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * A build reads one commit of the blog repository, whatever branch
+ * `BLOG_CONTENT_REF` names. See `lib/content-ref.ts`.
+ *
+ * The SHA is also written back to `process.env`, because a build's worker
+ * processes load this file again: they inherit the SHA instead of asking
+ * GitHub, which could name a newer commit halfway through.
+ */
+export default async function config(phase: string): Promise<NextConfig> {
+  if (phase !== PHASE_PRODUCTION_BUILD || process.env.BLOG_CONTENT_LOCAL_PATH) {
+    return nextConfig;
+  }
+
+  const sha = await resolveContentRef(
+    process.env.BLOG_CONTENT_REPO || "dileepadev/blog-dileepa-dev",
+    process.env.BLOG_CONTENT_REF || "main",
+    process.env.GITHUB_TOKEN,
+  );
+  process.env.BLOG_CONTENT_REF = sha;
+
+  return { ...nextConfig, env: { ...nextConfig.env, BLOG_CONTENT_REF: sha } };
+}

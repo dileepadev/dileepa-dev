@@ -155,9 +155,9 @@ function getClientApiUrl(): string {
  * the allowance. A day is, with room for the crawl to get broader.
  *
  * **The staleness costs less than it appears.** A post cannot ship without a
- * deploy anyway - `BLOG_CONTENT_REF` is a pinned SHA, bumped when publishing
- * (see the standing rule in `TODO.md`) - and a deploy rebuilds every page, so
- * blog content is never waiting on a window at all. Only records edited in the
+ * deploy anyway - a build reads one commit of the blog repository, and a merge
+ * there starts a build - and a deploy rebuilds every page, so blog content is
+ * never waiting on a window at all. Only records edited in the
  * admin without a deploy (projects, events, the about record) can lag, and
  * `POST /api/revalidate` purges those on demand instead of waiting a day.
  *
@@ -188,8 +188,21 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Sent with the blog reads so their cache entries belong to one content commit.
+ *
+ * Next's fetch cache outlives a deployment, and request headers are part of its
+ * key. Without this a rebuild started by a new post could reuse yesterday's
+ * list and leave the post off `/blog`, the feed and the sitemap for a day. The
+ * API ignores the header.
+ */
+const BLOG_CACHE_KEY = {
+  "X-Content-Ref": process.env.BLOG_CONTENT_REF || "main",
+};
+
 interface RequestOptions {
   revalidate?: number;
+  headers?: Record<string, string>;
   /** Passed through as a query string; `undefined` values are dropped. */
   query?: Record<string, string | number | boolean | undefined>;
 }
@@ -340,6 +353,7 @@ async function request<T>(
 ): Promise<T> {
   const url = buildUrl(endpoint, options.query);
   const init = {
+    headers: options.headers,
     next: { revalidate: options.revalidate ?? REVALIDATE.content },
   } as const;
 
@@ -591,17 +605,25 @@ export const api = {
     degradePage<BlogPost>("/blogs", {
       query: params,
       revalidate: REVALIDATE.blog,
+      headers: BLOG_CACHE_KEY,
     }),
 
   getBlog: (slug: string) =>
-    optional<BlogPost>(`/blogs/${slug}`, { revalidate: REVALIDATE.blog }),
+    optional<BlogPost>(`/blogs/${slug}`, {
+      revalidate: REVALIDATE.blog,
+      headers: BLOG_CACHE_KEY,
+    }),
 
   /** Every post, for the sitemap, the RSS feed and static params. */
   getAllBlogs: async (): Promise<BlogPost[]> => {
     const page = await degrade<Page<BlogPost>>(
       "/blogs",
       { items: [], total: 0, limit: 0, offset: 0 },
-      { query: { limit: 200 }, revalidate: REVALIDATE.blog },
+      {
+        query: { limit: 200 },
+        revalidate: REVALIDATE.blog,
+        headers: BLOG_CACHE_KEY,
+      },
     );
     return page.items;
   },
